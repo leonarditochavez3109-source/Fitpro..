@@ -1,8 +1,8 @@
-FITPRO V5 — INSTALACIÓN
+FITPRO V6 — INSTALACIÓN
 
-1. Descomprime FitPro-V5.zip.
-2. En Acode abre la carpeta fitpro-v5 y revisa los archivos.
-3. Sube TODOS los archivos a la raíz de tu repositorio de GitHub Pages, reemplazando los archivos anteriores.
+1. Descomprime FitPro-V6.zip.
+2. En Acode abre la carpeta fitpro-v6 y revisa los archivos.
+3. Para mantener V5 intacta, publica V6 en un repositorio nuevo o en una rama/ruta independiente. No reemplaces los archivos de V5.
 4. Espera a que GitHub Pages publique los cambios y abre tu sitio con Chrome.
 5. Para instalarlo: menú de Chrome > Añadir a pantalla principal / Instalar aplicación.
 6. Abre la app una vez con internet para que el service worker guarde los archivos. Después podrá abrir las funciones principales sin conexión.
@@ -16,4 +16,16 @@ DATOS Y COMPATIBILIDAD
 - Las cantidades nutricionales son estimaciones informativas. No hay objetivos calóricos ni dietas restrictivas automáticas.
 
 NOTA DE ACTUALIZACIÓN
-La versión V5 mantiene las claves de datos conocidas de V4. Como no se ejecuta una migración destructiva, los registros guardados bajo esas claves siguen disponibles. Prueba primero con tus datos existentes y conserva una copia del repositorio anterior.
+La versión V6 mantiene las claves de almacenamiento de V5. Para ver los datos existentes, V6 debe abrirse en el mismo origen y ruta web donde estaban guardados; si se publica en otro dominio/repositorio, el navegador separa el almacenamiento por seguridad. No borres los datos del sitio V5.
+
+
+FITPRO V6: incorpora sección de recetas y respaldo JSON de perfil, comidas, entrenamientos, medidas, recetas y favoritos. Las fotos permanecen en IndexedDB local y no se incluyen en el respaldo JSON. Mantiene las claves locales de V5 para no perder registros al actualizar en el mismo navegador y origen.
+
+
+ESCÁNER DE COMIDAS — ACTUALIZACIÓN V6.1
+- En Comidas puedes tomar una foto o elegir una imagen desde el teléfono.
+- Para reconocimiento automático real debes desplegar un backend HTTPS con IA y pegar su URL en «Conectar servicio de IA». La app envía el archivo como multipart/form-data en el campo `image` y el idioma en `locale`.
+- El backend debe responder JSON con esta estructura: {"foods":[{"name":"Arroz cocido","grams":150,"kcal":195,"protein":4.1,"carbs":42,"fat":0.5}]}. También acepta `items` o `results`.
+- Revisa los alimentos y las porciones antes de guardarlos. El cálculo visual es aproximado; la foto no permite conocer con exactitud ingredientes ocultos, aceite ni peso real.
+- No se incluye una clave de IA ni un servidor público en el ZIP. Por seguridad, no introduzcas claves privadas en el JavaScript del navegador. Sin configurar el backend, la cámara y vista previa funcionan, pero el reconocimiento automático no se ejecuta.
+- El resumen diario muestra calorías y macros consumidos de forma informativa; no calcula un déficit ni prescribe una meta calórica.
